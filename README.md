@@ -1,18 +1,26 @@
 # Arma-dsnvg
 
-Mod Arma 3 ajoutant des **DSNVG** (Dual Sensor Night Vision Goggles) : des
-lunettes de vision nocturne a double capteur combinant intensification de
-lumiere (NVG) et imagerie thermique (TI), avec une action de **fusion** des
-deux capteurs.
+Mod Arma 3 par **Chatnoir**, ajoutant des **DSNVG** (Dual Sensor Night Vision
+Goggles) : des lunettes de vision nocturne a double capteur, basees sur les
+**ACE_NVG_Wide** (NVG grand angle generation 4 d'ACE3), combinant
+intensification de lumiere (NVG) et imagerie thermique (TI), avec une action
+de **fusion** des deux capteurs.
+
+## Dependances
+
+- **CBA_A3** et **ACE3** (addon `ace_nightvision`) doivent etre charges
+  avant `@dsnvg`, car `DSNVG_NVGoggles` herite directement de la classe
+  `ACE_NVG_Wide` (fichier `addons/nightvision/CfgWeapons.hpp` d'ACE3).
 
 ## Fonctionnalites
 
-- Nouvel objet `DSNVG_NVGoggles`, disponible dans l'inventaire (`Glasses`),
-  heritant des lunettes NVG vanilla.
-- Vision native multi-capteurs via le moteur Arma 3 :
+- Nouvel objet `DSNVG_NVGoggles`, heritant de `ACE_NVG_Wide` : il recupere
+  donc le modele/optique grand angle, le masque de bord, le flou et le
+  rendu "generation 4" du framework de vision nocturne d'ACE3.
+- Vision native multi-capteurs via le moteur Arma 3, ajoutee par-dessus le
+  rendu NVG d'ACE :
   `visionMode[] = {"Normal","NVG","TI"}` (cycle avec la touche
-  "Changer de mode de vision", par defaut `N` maintenu ou configurable dans
-  les options de controle).
+  "Changer de mode de vision", configurable dans les options de controle).
 - Mode thermique blanc chaud / noir chaud (`thermalMode[] = {0,1}`).
 - Action contextuelle **"Basculer fusion DSNVG"** (menu action, touche `1`
   par defaut) : ajoute une surcouche de fusion (teinte/contraste) par-dessus
@@ -37,18 +45,21 @@ Arma-dsnvg/
 
 ## Assets
 
-Le config reference le modele et l'icone NVG vanilla d'Arma 3
-(`\A3\Weapons_f\acc\nvg_googles.p3d` et
-`\A3\weapons_f\Data\UI\gear_nvgoggles_CA.paa`) comme base fonctionnelle,
-sans necessiter de nouveaux fichiers binaires (`.p3d`/`.paa`). Pour un rendu
-visuel distinct :
+`DSNVG_NVGoggles` n'a pas de `model`/`picture` propres dans `config.cpp` :
+ils sont herites directement d'`ACE_NVG_Wide`, donc aucun fichier binaire
+(`.p3d`/`.paa`) n'est necessaire pour que le mod fonctionne. Pour un rendu
+visuel distinct de l'ACE_NVG_Wide d'origine :
 
 1. Modelisez/texturez vos propres lunettes dans Object Builder (Arma 3
    Tools) ou Blender + exportateur.
 2. Exportez le modele en `.p3d` dans `addons/dsnvg/data/`.
 3. Convertissez vos textures en `.paa` (TexView 2 / ImageToPAA).
-4. Remplacez les chemins `model` / `picture` / `uniformModel` / `modelOff`
-   dans `config.cpp` par vos fichiers.
+4. Ajoutez `model` / `picture` / `uniformModel` / `modelOff` dans la classe
+   `DSNVG_NVGoggles` de `config.cpp` pour surcharger ceux herites d'ACE.
+
+Il est aussi possible de decliner des variantes de faction en heritant de
+`ACE_NVG_Wide_Black` (OPFOR) ou `ACE_NVG_Wide_Green` (INDEP), comme le fait
+ACE3 lui-meme.
 
 ## Compilation (PBO)
 
@@ -69,13 +80,14 @@ Ce depot contient les sources non compilees. Pour generer le PBO :
    └── addons/
        └── dsnvg.pbo
    ```
-5. Ajoutez `@dsnvg` dans le lanceur Arma 3.
+5. Ajoutez `@dsnvg` dans le lanceur Arma 3, **apres** `@CBA_A3` et `@ace`.
 
 ## Test rapide en jeu
 
-1. Lancez une mission d'edition (Eden Editor).
-2. Donnez l'objet `DSNVG_NVGoggles` a votre unite (Inventaire > glisser
+1. Lancez Arma 3 avec `@CBA_A3`, `@ace`, puis `@dsnvg`.
+2. Lancez une mission d'edition (Eden Editor).
+3. Donnez l'objet `DSNVG_NVGoggles` a votre unite (Inventaire > glisser
    l'objet, ou `this addItem "DSNVG_NVGoggles"; player linkItem "DSNVG_NVGoggles";`
    dans le champ init).
-3. La nuit, changez de mode de vision (NVG/TI), puis testez l'action
+4. La nuit, changez de mode de vision (NVG/TI), puis testez l'action
    "Basculer fusion DSNVG" dans le menu action.
