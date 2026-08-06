@@ -17,6 +17,10 @@ de **fusion** des deux capteurs.
 - Nouvel objet `DSNVG_NVGoggles`, heritant de `ACE_NVG_Wide` : il recupere
   donc le modele/optique grand angle, le masque de bord, le flou et le
   rendu "generation 4" du framework de vision nocturne d'ACE3.
+- Variante **`DSNVG_NVGoggles_WP`** (White Phosphor), heritant de
+  `ACE_NVG_Wide_WP` : meme lunettes grand angle, mais avec le preset
+  d'affichage blanc/gris d'ACE (`NVG_WHITE_PRESET`) au lieu du phosphore
+  vert classique.
 - Vision native multi-capteurs via le moteur Arma 3, ajoutee par-dessus le
   rendu NVG d'ACE :
   `visionMode[] = {"Normal","NVG","TI"}` (cycle avec la touche
@@ -28,13 +32,13 @@ de **fusion** des deux capteurs.
   automatiquement si le mode de vision change ou si les lunettes sont
   retirees.
 - **Overlay mono-tube en mode TI** (second addon `dsnvg_thermal`) : quand le
-  joueur equipe les DSNVG passe en mode thermique, un masque circulaire
-  mono-tube (asset deja fourni par ACE3 pour ses lunettes monoculaires)
-  s'affiche par-dessus le rendu TI plein ecran, pour donner l'impression
-  d'un second capteur en tube unique superpose au grand angle NVG. C'est
-  une approximation visuelle (vignette), pas une vraie fusion d'image en
-  temps reel — le moteur Arma 3 ne permet pas de superposer deux flux
-  camera simultanes sur du gear porte par un personnage (voir section
+  joueur equipe les DSNVG (verte ou WP) passe en mode thermique, un masque
+  circulaire mono-tube (asset deja fourni par ACE3 pour ses lunettes
+  monoculaires) s'affiche par-dessus le rendu TI plein ecran, pour donner
+  l'impression d'un second capteur en tube unique superpose au grand angle
+  NVG. C'est une approximation visuelle (vignette), pas une vraie fusion
+  d'image en temps reel — le moteur Arma 3 ne permet pas de superposer deux
+  flux camera simultanes sur du gear porte par un personnage (voir section
   "Limites techniques").
 
 ## Structure du mod
@@ -126,8 +130,9 @@ Ce depot contient les sources non compilees. Pour generer le PBO :
 
 1. Lancez Arma 3 avec `@CBA_A3`, `@ace`, puis `@dsnvg`.
 2. Lancez une mission d'edition (Eden Editor).
-3. Donnez l'objet `DSNVG_NVGoggles` a votre unite (Inventaire > glisser
-   l'objet, ou `this addItem "DSNVG_NVGoggles"; player linkItem "DSNVG_NVGoggles";`
+3. Donnez l'objet `DSNVG_NVGoggles` (ou `DSNVG_NVGoggles_WP` pour la
+   variante White Phosphor) a votre unite (Inventaire > glisser l'objet, ou
+   `this addItem "DSNVG_NVGoggles"; player linkItem "DSNVG_NVGoggles";`
    dans le champ init).
 4. La nuit, changez de mode de vision (NVG/TI), puis testez l'action
    "Basculer fusion DSNVG" dans le menu action.

@@ -5,7 +5,7 @@ class CfgPatches
     class DSNVG_Main
     {
         units[] = {};
-        weapons[] = {"DSNVG_NVGoggles"};
+        weapons[] = {"DSNVG_NVGoggles","DSNVG_NVGoggles_WP"};
         requiredVersion = 2.00;
         requiredAddons[] = {"A3_Weapons_F","A3_Characters_F","ace_nightvision"};
         author = "Chatnoir";
@@ -44,7 +44,8 @@ class CfgVehicles
 
 class CfgWeapons
 {
-    class ACE_NVG_Wide; // NVG grand angle (gen 4) d'ACE3, addons/nightvision/CfgWeapons.hpp
+    class ACE_NVG_Wide;    // NVG grand angle (gen 4, phosphore vert) d'ACE3
+    class ACE_NVG_Wide_WP; // meme NVG, preset White Phosphor (blanc/gris)
 
     // DSNVG - Dual Sensor Night Vision Goggles
     // Basees sur les ACE_NVG_Wide (lunettes NVG grand angle generation 4 d'ACE3) :
@@ -67,6 +68,25 @@ class CfgWeapons
             // par-dessus le rendu NVG grand angle herite d'ACE_NVG_Wide.
             visionMode[] = {"Normal","NVG","TI"};
             thermalMode[] = {0,1}; // 0 = white hot, 1 = black hot
+        };
+    };
+
+    // Variante White Phosphor : reprend le preset blanc/gris deja fourni par
+    // ACE_NVG_Wide_WP (NVG_WHITE_PRESET), plus le meme ajout de capteur TI.
+    class DSNVG_NVGoggles_WP: ACE_NVG_Wide_WP
+    {
+        scope = 2;
+        weaponPoolAvailable = 1;
+        author = "Chatnoir";
+        _generalMacro = "DSNVG_NVGoggles_WP";
+        displayName = "DSNVG White Phosphor (Dual Sensor Night Vision Goggles)";
+        descriptionShort = "Variante White Phosphor du DSNVG : meme lunettes grand angle a double capteur, avec un rendu blanc/gris (moins fatiguant, meilleur contraste) au lieu du phosphore vert. "
+            + "Changez de mode avec la touche 'Changer mode de vision'. Une action supplementaire permet d'activer la fusion des deux capteurs.";
+
+        class ItemInfo: ItemInfo
+        {
+            visionMode[] = {"Normal","NVG","TI"};
+            thermalMode[] = {0,1};
         };
     };
 };

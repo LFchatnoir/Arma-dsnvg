@@ -14,7 +14,7 @@ if !(hasInterface) exitWith {};
     while {true} do {
         private _unit = player;
         private _show = !isNull _unit
-            && {goggles _unit == "DSNVG_NVGoggles"}
+            && {goggles _unit in ["DSNVG_NVGoggles","DSNVG_NVGoggles_WP"]}
             && {currentVisionMode _unit == "TI"};
 
         if (_show && !_shown) then {

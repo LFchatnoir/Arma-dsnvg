@@ -19,7 +19,7 @@ _unit addAction [
     true,
     true,
     "",
-    "goggles player == 'DSNVG_NVGoggles' && {currentVisionMode player == 'NVG'}",
+    "(goggles player in ['DSNVG_NVGoggles','DSNVG_NVGoggles_WP']) && {currentVisionMode player == 'NVG'}",
     5,
     false,
     "",
