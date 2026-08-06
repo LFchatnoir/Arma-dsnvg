@@ -9,9 +9,12 @@ class CfgPatches
         units[] = {};
         weapons[] = {};
         requiredVersion = 2.00;
-        // Depend a la fois du premier addon (qui definit DSNVG_NVGoggles) et
-        // d'ACE nightvision (dont on reutilise le masque mono-tube existant).
-        requiredAddons[] = {"DSNVG_Main","ace_nightvision"};
+        // Pas de dependance sur l'addon "dsnvg" : la detection de l'objet se
+        // fait par simple comparaison de nom de classe en script (voir
+        // fnc_monitor.sqf), donc cet addon fonctionne independamment. Seule
+        // dependance reelle : ace_nightvision, dont on reutilise l'asset du
+        // masque mono-tube.
+        requiredAddons[] = {"ace_nightvision"};
         author = "Chatnoir";
         version = "1.0.0";
         versionStr = "1.0.0";

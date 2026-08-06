@@ -62,9 +62,13 @@ Arma-dsnvg/
 `dsnvg_thermal` est separe de `dsnvg` pour rester modulaire : il ne
 contient aucun objet, seulement l'effet visuel du mode TI. On peut donc le
 desactiver independamment (par ex. pour comparer avec/sans overlay) sans
-toucher a l'objet `DSNVG_NVGoggles` lui-meme. Il depend du premier addon
-(`DSNVG_Main`, patch de `dsnvg`) et d'`ace_nightvision` (dont il reutilise
-l'asset `data\nvg_mask_4096.paa`).
+toucher a l'objet `DSNVG_NVGoggles` lui-meme. **Il n'a aucune dependance
+config sur `dsnvg`** : la detection se fait par simple comparaison du nom
+de classe (`"DSNVG_NVGoggles"`) en script, pas par heritage de config,
+donc les deux addons peuvent etre charges independamment l'un de l'autre
+(y compris `dsnvg_thermal` seul, sans `dsnvg`, si un jour vous voulez
+l'appliquer a un autre objet). Sa seule vraie dependance externe reste
+`ace_nightvision`, dont il reutilise l'asset `data\nvg_mask_4096.paa`.
 
 ## Limites techniques
 
