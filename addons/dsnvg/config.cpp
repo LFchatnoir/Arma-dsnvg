@@ -9,7 +9,6 @@ class CfgPatches
         requiredVersion = 2.00;
         requiredAddons[] = {"A3_Weapons_F","A3_Characters_F","ace_nightvision"};
         author = "Chatnoir";
-        authorUrl = "https://github.com/charpeneljulien-rgb/arma-dsnvg";
         version = "1.0.0";
         versionStr = "1.0.0";
         versionAr[] = {1,0,0};
