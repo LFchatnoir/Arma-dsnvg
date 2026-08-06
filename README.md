@@ -27,6 +27,15 @@ de **fusion** des deux capteurs.
   le mode NVG pour simuler la combinaison des deux capteurs. Se desactive
   automatiquement si le mode de vision change ou si les lunettes sont
   retirees.
+- **Overlay mono-tube en mode TI** (second addon `dsnvg_thermal`) : quand le
+  joueur equipe les DSNVG passe en mode thermique, un masque circulaire
+  mono-tube (asset deja fourni par ACE3 pour ses lunettes monoculaires)
+  s'affiche par-dessus le rendu TI plein ecran, pour donner l'impression
+  d'un second capteur en tube unique superpose au grand angle NVG. C'est
+  une approximation visuelle (vignette), pas une vraie fusion d'image en
+  temps reel — le moteur Arma 3 ne permet pas de superposer deux flux
+  camera simultanes sur du gear porte par un personnage (voir section
+  "Limites techniques").
 
 ## Structure du mod
 
@@ -34,14 +43,39 @@ de **fusion** des deux capteurs.
 Arma-dsnvg/
 ├── mod.cpp
 └── addons/
-    └── dsnvg/
+    ├── dsnvg/
+    │   ├── $PBOPREFIX$
+    │   ├── config.cpp
+    │   └── functions/
+    │       ├── fnc_unitInit.sqf       (ajoute l'action a chaque unite)
+    │       ├── fnc_toggleFusion.sqf   (active/desactive la fusion)
+    │       └── fnc_disableFusion.sqf  (nettoyage de l'effet)
+    └── dsnvg_thermal/
         ├── $PBOPREFIX$
-        ├── config.cpp
+        ├── config.cpp                (RscTitles overlay mono-tube)
         └── functions/
-            ├── fnc_unitInit.sqf       (ajoute l'action a chaque unite)
-            ├── fnc_toggleFusion.sqf   (active/desactive la fusion)
-            └── fnc_disableFusion.sqf  (nettoyage de l'effet)
+            └── fnc_monitor.sqf       (boucle postInit : affiche/masque l'overlay)
 ```
+
+### Pourquoi un second addon ?
+
+`dsnvg_thermal` est separe de `dsnvg` pour rester modulaire : il ne
+contient aucun objet, seulement l'effet visuel du mode TI. On peut donc le
+desactiver independamment (par ex. pour comparer avec/sans overlay) sans
+toucher a l'objet `DSNVG_NVGoggles` lui-meme. Il depend du premier addon
+(`DSNVG_Main`, patch de `dsnvg`) et d'`ace_nightvision` (dont il reutilise
+l'asset `data\nvg_mask_4096.paa`).
+
+## Limites techniques
+
+Le "PiP" (picture-in-picture) des vehicules (ecran de tourelleur, camera
+UAV) repose sur `RenderTargets`, une fonctionnalite de `CfgVehicles` qui
+texture un ecran modelise en 3D avec le flux d'une camera secondaire. Les
+lunettes NVG sont un objet `CfgWeapons` (accessoire porte), pas un objet-
+monde avec un ecran modelise — il n'existe pas de config pour accrocher un
+`RenderTargets` a un item porte par le personnage. `dsnvg_thermal` ne fait
+donc pas une vraie fusion camera-dans-camera : c'est un masque/vignette
+statique affiche par-dessus le rendu TI plein ecran existant.
 
 ## Assets
 
@@ -68,17 +102,19 @@ Ce depot contient les sources non compilees. Pour generer le PBO :
 1. Installez **Arma 3 Tools** (Steam) pour disposer d'Addon Builder, ou un
    outil tiers comme **PBO Manager** / **Mikero's Dependency Tools**
    (`makepbo`).
-2. Placez le dossier `addons/dsnvg` a la racine de votre projet mod, par
-   exemple `P:\dsnvg\addons\dsnvg` (lecteur virtuel `P:\` cree par
-   Arma 3 Tools) — coherent avec le `$PBOPREFIX$` du depot.
-3. Avec Addon Builder : source = `P:\dsnvg\addons\dsnvg`, destination =
-   `@dsnvg\addons\`.
+2. Placez le dossier `addons/` a la racine de votre projet mod, par exemple
+   `P:\dsnvg\addons\` (lecteur virtuel `P:\` cree par Arma 3 Tools) —
+   coherent avec le `$PBOPREFIX$` de chaque addon du depot.
+3. Avec Addon Builder, compilez **chaque sous-dossier** separement :
+   `P:\dsnvg\addons\dsnvg` puis `P:\dsnvg\addons\dsnvg_thermal`, destination
+   `@dsnvg\addons\` pour les deux.
 4. Le mod final doit avoir la structure :
    ```
    @dsnvg/
    ├── mod.cpp
    └── addons/
-       └── dsnvg.pbo
+       ├── dsnvg.pbo
+       └── dsnvg_thermal.pbo
    ```
 5. Ajoutez `@dsnvg` dans le lanceur Arma 3, **apres** `@CBA_A3` et `@ace`.
 
