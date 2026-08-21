@@ -1,7 +1,5 @@
 #define _ARMA_
 
-#include "\a3\ui_f\hpp\definesSafezone.inc"
-
 class CfgPatches
 {
     class DSNVG_Thermal
@@ -61,10 +59,12 @@ class RscTitles
                 // sur fond noir.
                 text = "\z\ace\addons\nightvision\data\nvg_mask_4096.paa";
                 colorText[] = {0,0,0,1};
-                x = SafezoneX;
-                y = SafezoneY;
-                w = SafezoneW;
-                h = SafezoneH;
+                // Overlay plein ecran (pas besoin des macros de safezone,
+                // qui necessitent les donnees d'exemple d'Arma 3 Tools).
+                x = 0;
+                y = 0;
+                w = 1;
+                h = 1;
             };
         };
     };
