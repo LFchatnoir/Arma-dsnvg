@@ -67,12 +67,19 @@ class CfgWeapons
         _generalMacro = "DSNVG_NVGoggles";
         displayName = "DSNVG (Dual Sensor Night Vision Goggles)";
         descriptionShort = "Lunettes de vision nocturne a double capteur, basees sur les ACE NVG grand angle : intensification de lumiere (NVG) et imagerie thermique (TI). Changez de mode avec la touche 'Changer mode de vision'. Une action supplementaire permet d'activer la fusion des deux capteurs.";
+        // Icone d'inventaire explicite : ACE_NVG_Wide n'en definit pas de son
+        // cote (herite normalement plus haut dans la chaine), donc on la fixe
+        // en dur sur l'icone vanilla des lunettes NVG pour eviter tout souci.
+        picture = "\A3\weapons_f\Data\UI\gear_nvgoggles_CA.paa";
 
         class ItemInfo: InventoryGlassesItem_Base_F
         {
             uniformModel = "\A3\Characters_F\Common\NVG\nvg";
             modelOff = "\A3\Weapons_f\acc\nvg_googles_off.p3d";
             mass = 40;
+            // Type vanilla des lunettes/NVG : place l'objet dans l'emplacement
+            // "lunettes" de l'inventaire (pas "jumelles"/optiques).
+            type = 616;
 
             // Coeur du "dual sensor" : ajout du mode thermique natif Arma 3
             // par-dessus le rendu NVG grand angle herite d'ACE_NVG_Wide.
@@ -91,12 +98,14 @@ class CfgWeapons
         _generalMacro = "DSNVG_NVGoggles_WP";
         displayName = "DSNVG White Phosphor (Dual Sensor Night Vision Goggles)";
         descriptionShort = "Variante White Phosphor du DSNVG : meme lunettes grand angle a double capteur, avec un rendu blanc/gris (moins fatiguant, meilleur contraste) au lieu du phosphore vert. Changez de mode avec la touche 'Changer mode de vision'. Une action supplementaire permet d'activer la fusion des deux capteurs.";
+        picture = "\A3\weapons_f\Data\UI\gear_nvgoggles_CA.paa";
 
         class ItemInfo: InventoryGlassesItem_Base_F
         {
             uniformModel = "\A3\Characters_F\Common\NVG\nvg";
             modelOff = "\A3\Weapons_f\acc\nvg_googles_off.p3d";
             mass = 40;
+            type = 616;
             visionMode[] = {"Normal","NVG","TI"};
             thermalMode[] = {0,1};
         };
