@@ -59,8 +59,7 @@ class CfgWeapons
         author = "Chatnoir";
         _generalMacro = "DSNVG_NVGoggles";
         displayName = "DSNVG (Dual Sensor Night Vision Goggles)";
-        descriptionShort = "Lunettes de vision nocturne a double capteur, basees sur les ACE NVG grand angle : intensification de lumiere (NVG) et imagerie thermique (TI). "
-            + "Changez de mode avec la touche 'Changer mode de vision'. Une action supplementaire permet d'activer la fusion des deux capteurs.";
+        descriptionShort = "Lunettes de vision nocturne a double capteur, basees sur les ACE NVG grand angle : intensification de lumiere (NVG) et imagerie thermique (TI). Changez de mode avec la touche 'Changer mode de vision'. Une action supplementaire permet d'activer la fusion des deux capteurs.";
 
         class ItemInfo: ItemInfo
         {
@@ -80,8 +79,7 @@ class CfgWeapons
         author = "Chatnoir";
         _generalMacro = "DSNVG_NVGoggles_WP";
         displayName = "DSNVG White Phosphor (Dual Sensor Night Vision Goggles)";
-        descriptionShort = "Variante White Phosphor du DSNVG : meme lunettes grand angle a double capteur, avec un rendu blanc/gris (moins fatiguant, meilleur contraste) au lieu du phosphore vert. "
-            + "Changez de mode avec la touche 'Changer mode de vision'. Une action supplementaire permet d'activer la fusion des deux capteurs.";
+        descriptionShort = "Variante White Phosphor du DSNVG : meme lunettes grand angle a double capteur, avec un rendu blanc/gris (moins fatiguant, meilleur contraste) au lieu du phosphore vert. Changez de mode avec la touche 'Changer mode de vision'. Une action supplementaire permet d'activer la fusion des deux capteurs.";
 
         class ItemInfo: ItemInfo
         {
